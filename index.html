@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Junyoung Shim | Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --bg2: #13161d;
+      --bg3: #1a1e28;
+      --border: rgba(255,255,255,0.07);
+      --accent: #c8a96e;
+      --accent2: #8baad4;
+      --red: #b84040;
+      --text: #e8e2d6;
+      --muted: #7a7870;
+      --muted2: #a09a90;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 60px;
+      background: rgba(13,15,20,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted2);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 8rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(139,170,212,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 70%, rgba(200,169,110,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* grid bg */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 40px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 .name-kr {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted2);
+      margin-bottom: 0.6rem;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      color: var(--muted2);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+    }
+    .hero-subtitle strong { color: var(--accent2); font-weight: 400; }
+
+    .hero-desc {
+      margin-top: 1.8rem;
+      font-size: 0.97rem;
+      color: var(--muted2);
+      max-width: 480px;
+      line-height: 1.9;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.6rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-outline {
+      background: transparent;
+      color: var(--muted2);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* hero right: stat card */
+    .hero-card {
+      position: relative; z-index: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+    .hero-card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .stat-val {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+    .stat-val .highlight { color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+    .badge-gold { background: rgba(200,169,110,0.15); color: var(--accent); }
+    .badge-blue { background: rgba(139,170,212,0.15); color: var(--accent2); }
+    .badge-red  { background: rgba(184,64,64,0.15); color: #e07070; }
+
+    /* ── SECTION COMMON ── */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted2);
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 400; }
+
+    .about-sidebar {}
+    .sidebar-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .sidebar-block-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .sidebar-item {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      padding: 0.45rem 0;
+      font-size: 0.85rem;
+      color: var(--muted2);
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-item:last-child { border-bottom: none; }
+    .sidebar-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* ── RESEARCH ── */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .research-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .research-card:hover {
+      border-color: rgba(200,169,110,0.3);
+      transform: translateY(-3px);
+    }
+    .research-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .research-card.accent1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+    .research-card.accent2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+    .research-card.accent3::before { background: linear-gradient(90deg, #e07070, transparent); }
+    .research-card.accent4::before { background: linear-gradient(90deg, #7ec8a0, transparent); }
+
+    .research-icon {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .research-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .research-card p {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      line-height: 1.8;
+    }
+
+    /* full-width highlight */
+    .research-highlight {
+      grid-column: 1 / -1;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    .research-highlight h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .research-highlight p {
+      font-size: 0.85rem;
+      color: var(--muted2);
+    }
+    .research-highlight-badge {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCE TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+    .timeline-dot {
+      position: absolute; left: -2rem;
+      top: 0.35rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.2);
+    }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-org {
+      font-size: 0.83rem;
+      color: var(--accent2);
+      margin-bottom: 0.7rem;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--muted2);
+      line-height: 1.85;
+    }
+    .timeline-tags {
+      margin-top: 0.8rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── AWARDS ── */
+    .awards-list {
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .award-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .award-item:hover { border-color: rgba(200,169,110,0.25); }
+    .award-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .award-name {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .award-name small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .skill-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+    .skill-block-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .skill-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted2);
+    }
+    .skill-item:last-child { border-bottom: none; }
+    .skill-bar {
+      width: 60px; height: 3px;
+      background: var(--bg3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* ── FUTURE / PLAN ── */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .plan-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .plan-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .plan-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .plan-card p {
+      font-size: 0.83rem;
+      color: var(--muted2);
+      line-height: 1.85;
+    }
+    .plan-check {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 8rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-left {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * {
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+    .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-text > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-text > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-text > *:nth-child(5) { animation-delay: 0.5s; }
+    .hero-card { animation: fadeUp 0.7s 0.4s ease forwards; opacity: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 6rem 2rem 4rem; }
+      .hero-card { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">jy.shim</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#future">Vision</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="max-width:100%; padding-top: 60px;">
+  <div class="hero-text">
+    <div class="hero-eyebrow">M.S. Candidate · UST-KRISS</div>
+    <h1>
+      <span class="name-kr">심준영 / Junyoung Shim</span>
+      Precision<br/>Measurement<br/>Engineering
+    </h1>
+    <div class="hero-subtitle">
+      M.S. Candidate at <strong>UST · Korea Research Institute of Standards and Science</strong>
+    </div>
+    <p class="hero-desc">
+      Quantifying the sense of touch. I study tactile sensor standardization at the intersection of flexible electronics, metrology, and human–robot interaction — building the measurement science that lets robots feel.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#research">View Research</a>
+      <a class="btn btn-outline" href="#about">About Me</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-label">// current_status.json</div>
+    <div class="stat-row">
+      <span class="stat-key">position</span>
+      <span class="stat-val">M.S. Candidate (Researcher)</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">institution</span>
+      <span class="stat-val">UST · KRISS</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">program</span>
+      <span class="stat-val">Precision Measurement Eng.</span>
+    </div>
+
+    <div class="stat-row">
+      <span class="stat-key">research_topic</span>
+      <span class="stat-val">Tactile Sensor Standardization</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">affiliation</span>
+      <span class="stat-val">
+        <span class="badge badge-gold">KRISS</span>&nbsp;
+        <span class="badge badge-blue">UST</span>
+      </span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">goal</span>
+      <span class="stat-val">Engineer-type Researcher</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am an M.S. candidate at the <strong>Korea Research Institute of Standards and Science (KRISS)</strong> under the University of Science and Technology (UST), specializing in precision measurement engineering with a focus on <strong>tactile sensing and standardization</strong>.
+      </p>
+      <p>
+        My research journey began during my undergraduate years in Electronic Engineering at <strong>Korea National University of Transportation</strong>, where I joined the Flexible Electronics and Robotics Laboratory as an undergraduate researcher. There I conducted experiments on <strong>strain gauge-based tactile sensors</strong>, studying how resistance values change with surface roughness, gesture type, and applied normal force.
+      </p>
+      <p>
+        A formative experience that shaped my research direction: during a Working Holiday in Canada, I discovered that <strong>touch transcends language and culture</strong> — haptic communication is universal. This sparked my curiosity about human–robot interaction and deepened my conviction that quantifying the sense of touch is essential for building robots that can coexist naturally with humans.
+      </p>
+      <p>
+        At KRISS, I am developing standardized measurement protocols and signal calibration frameworks for tactile sensors, with the long-term vision of enabling robots to perceive texture, friction, temperature, and hardness at a level that surpasses human precision.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Education</div>
+        <div class="sidebar-item">
+          <div class="sidebar-dot"></div>
+          <div>
+            <div style="color:var(--text); font-size:0.88rem;">M.S. Candidate — Precision Measurement Eng.</div>
+            <div style="font-size:0.78rem; margin-top:0.1rem;">UST · KRISS &nbsp;|&nbsp; 2025–현재</div>
+          </div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-dot" style="background:var(--accent2);"></div>
+          <div>
+            <div style="color:var(--text); font-size:0.88rem;">B.E. — Electronic Engineering</div>
+            <div style="font-size:0.78rem; margin-top:0.1rem;">Korea Nat'l Univ. of Transportation</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Certifications</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>AI Application Analysis, Level 2 (2024)</div></div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>Python Programming — Practical Basics (2024)</div></div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>SCA Barista Foundation (Vancouver, 2023)</div></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Languages & Tools</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>Korean (Native) · English (Professional)</div></div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>Python · ROS 2 · Signal Processing</div></div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div><div>Strain Gauge Instrumentation</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Research Interests</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="research-grid">
+    <div class="research-card accent1">
+      <div class="research-icon">◈</div>
+      <h3>Tactile Sensor Standardization</h3>
+      <p>Developing standardized measurement procedures and calibration protocols for tactile sensors, enabling reproducible, traceable characterization of roughness, friction, temperature, and hardness signals.</p>
+    </div>
+    <div class="research-card accent2">
+      <div class="research-icon">⬡</div>
+      <h3>Strain Gauge-Based Tactile Sensing</h3>
+      <p>Designing and fabricating multilayer flexible tactile sensors (Bump / Encapsulation / Sensing / Deformation layers) with embedded strain gauges. Analyzing resistance response as a function of gesture type, surface roughness, and applied normal force.</p>
+    </div>
+    <div class="research-card accent3">
+      <div class="research-icon">⟳</div>
+      <h3>Human–Robot Interaction</h3>
+      <p>Investigating how precisely quantified tactile information can be transferred to robotic systems — enabling humanoid robots, prosthetics, and collaborative arms to distinguish material properties with supra-human precision.</p>
+    </div>
+    <div class="research-card accent4">
+      <div class="research-icon">◎</div>
+      <h3>Signal Processing & Calibration</h3>
+      <p>Identifying sources of measurement error in flexible sensor systems and developing signal correction pipelines — bridging precision metrology (KRISS) with real-world sensor deployment in robotics applications.</p>
+    </div>
+
+    <div class="research-highlight">
+      <div>
+        <h3>Reference: Han et al., <em>Advanced Materials</em>, 2025</h3>
+        <p>Recent benchmark study on multimodal tactile sensors integrating material identification, slip detection, and robotic finger actuation — a key reference for my ongoing research trajectory at KRISS.</p>
+      </div>
+      <div class="research-highlight-badge">
+        <span class="badge badge-blue">Adv. Mater. 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2025 — Present</div>
+      <div class="timeline-title">M.S. Candidate · Researcher</div>
+      <div class="timeline-org">UST · Korea Research Institute of Standards and Science (KRISS)</div>
+      <div class="timeline-desc">
+        Conducting research on tactile sensor standardization under the Precision Measurement Engineering program. Developing measurement frameworks for flexible tactile sensors, analyzing signal characteristics across multiple stimulus modalities (roughness, friction, gesture, force), and participating in collaborative research with KRISS scientists.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Tactile Sensing</span>
+        <span class="tag">Metrology</span>
+        <span class="tag">Sensor Calibration</span>
+        <span class="tag">KRISS</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent2);"></div>
+      <div class="timeline-date">2025</div>
+      <div class="timeline-title">ROS 2 Autonomous Driving Project</div>
+      <div class="timeline-org">Korea National University of Transportation</div>
+      <div class="timeline-desc">
+        Completed a project-based course on ROS 2-based autonomous driving, implementing perception, planning, and control pipelines. Awarded <strong style="color:var(--accent);">Excellence Prize (우수상)</strong> at the final project presentation.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">ROS 2</span>
+        <span class="tag">Autonomous Driving</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent2);"></div>
+      <div class="timeline-date">2023 — 2024</div>
+      <div class="timeline-title">Undergraduate Researcher</div>
+      <div class="timeline-org">Flexible Electronics & Robotics Laboratory, KNUT</div>
+      <div class="timeline-desc">
+        Designed and tested strain gauge-based multilayer tactile sensors with PDMS encapsulation (Sylgard 184). Conducted experiments measuring resistance changes as a function of surface roughness (250–265 µm PDMS structures), gesture type (press, slide, rotate), and normal force. Participated in joint research activities with KRISS.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Flexible Electronics</span>
+        <span class="tag">Strain Gauge</span>
+        <span class="tag">PDMS</span>
+        <span class="tag">KRISS Collaboration</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--muted);"></div>
+      <div class="timeline-date">2023</div>
+      <div class="timeline-title">Working Holiday — Vancouver, Canada</div>
+      <div class="timeline-org">Specialty Coffee Association (SCA) Certified</div>
+      <div class="timeline-desc">
+        Broadened international perspective through independent living and work experience in Canada. Obtained SCA Barista Foundation certification. The experience of communicating across language barriers through tactile and sensory expression became a personal motivation for human–robot haptic interaction research.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">International Experience</span>
+        <span class="tag">SCA Certification</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--muted);"></div>
+      <div class="timeline-date">2023</div>
+      <div class="timeline-title">Creative Integrated Design Program (CDP)</div>
+      <div class="timeline-org">Korea National University of Transportation</div>
+      <div class="timeline-desc">
+        Participated in capstone design program focused on connected future mobility concepts.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Design Thinking</span>
+        <span class="tag">Mobility</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Awards & Scholarships</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="awards-list">
+    <div class="award-item">
+      <span class="award-year">2025</span>
+      <div class="award-name">
+        Excellence Prize (우수상)
+        <small>ROS 2-Based Autonomous Driving Education Course Final Presentation</small>
+      </div>
+      <span class="badge badge-gold">우수상</span>
+    </div>
+    <div class="award-item">
+      <span class="award-year">2024/2</span>
+      <div class="award-name">
+        Academic Excellence Tuition Scholarship
+        <small>Korea National University of Transportation — Semester 2024/2</small>
+      </div>
+      <span class="badge badge-blue">Scholarship</span>
+    </div>
+    <div class="award-item">
+      <span class="award-year">2024/1</span>
+      <div class="award-name">
+        Academic Excellence Tuition Scholarship
+        <small>Korea National University of Transportation — Semester 2024/1</small>
+      </div>
+      <span class="badge badge-blue">Scholarship</span>
+    </div>
+    <div class="award-item">
+      <span class="award-year">2023</span>
+      <div class="award-name">
+        Grand Prize (최우수상) — Social Value Realization Presentation Competition
+        <small>Korea National University of Transportation</small>
+      </div>
+      <span class="badge badge-red">최우수상</span>
+    </div>
+    <div class="award-item">
+      <span class="award-year">2023/2</span>
+      <div class="award-name">
+        Academic Excellence Tuition Scholarship
+        <small>Korea National University of Transportation — Semester 2023/2</small>
+      </div>
+      <span class="badge badge-blue">Scholarship</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-block-title">Measurement & Sensing</div>
+      <div class="skill-item">Strain Gauge Instrumentation <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item">PDMS Fabrication <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item">Signal Calibration <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      <div class="skill-item">Sensor Characterization <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Software & Programming</div>
+      <div class="skill-item">Python <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item">ROS 2 <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+      <div class="skill-item">Data Analysis <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item">AI / ML (2급 자격) <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Research Skills</div>
+      <div class="skill-item">Experimental Design <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item">Technical Presentation <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item">Literature Review <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item">Cross-lab Collaboration <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Research Vision</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-check">✓</div>
+      <div class="plan-step">Part 1 · Completed</div>
+      <h3>Undergraduate Research</h3>
+      <p>Gained foundational experience in flexible tactile sensor fabrication and characterization through the Flexible Electronics & Robotics Lab and KRISS joint research.</p>
+    </div>
+    <div class="plan-card">
+      <div class="plan-check" style="background:rgba(139,170,212,0.15); color:var(--accent2);">→</div>
+      <div class="plan-step">Part 2 · In Progress</div>
+      <h3>M.S. at UST · KRISS</h3>
+      <p>Developing standardized measurement protocols for tactile sensors. Building a research framework that integrates precision metrology, signal processing, and application-driven sensor design.</p>
+    </div>
+    <div class="plan-card">
+      <div class="plan-check" style="background:rgba(126,200,160,0.1); color:#7ec8a0;">⋯</div>
+      <div class="plan-step">Part 3 · Long-term</div>
+      <h3>Human–Robot Interaction</h3>
+      <p>Ultimately contributing to robots that understand and reproduce human tactile perception — enabling safe, intuitive collaboration in medical, industrial, and everyday environments.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 2.5rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 2rem 2.5rem;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem;">Career Objectives</div>
+    <p style="font-size: 0.93rem; color: var(--muted2); line-height: 2; max-width: 750px;">
+      I aspire to become an <strong style="color:var(--text);">engineer-type researcher</strong> who bridges academia and industry — combining sensor design, signal processing, and standardization expertise. My goal is to work in government-funded research institutes, industrial R&D, or to pursue a Ph.D., always grounding technology in precision measurement and field-validated data.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    © 2025 Junyoung Shim · UST-KRISS · Precision Measurement Engineering
+  </div>
+  <div class="footer-links">
+    <a href="mailto:">Email</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">KRISS</a>
+  </div>
+</footer>
+
+</body>
+</html>
